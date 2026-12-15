@@ -78,8 +78,8 @@ public class AppConfig implements WebMvcConfigurer {
 
     private Properties hibernateProperties() {
         Properties prop = new Properties();
-        prop.setProperty("hibernate.dialect", propHolder.getProperty(HIBERNATE_DIALECT));
-        prop.setProperty("hibernate.show_sql", propHolder.getProperty(HIBERNATE_SHOW_SQL));
+        prop.setProperty(HIBERNATE_DIALECT, propHolder.getProperty(HIBERNATE_DIALECT));
+        prop.setProperty(HIBERNATE_SHOW_SQL, propHolder.getProperty(HIBERNATE_SHOW_SQL));
         return prop;
     }
 

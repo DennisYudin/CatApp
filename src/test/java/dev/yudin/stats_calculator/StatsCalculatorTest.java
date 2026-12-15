@@ -3,21 +3,28 @@ package dev.yudin.stats_calculator;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import dev.yudin.configs.TestAppConfig;
 import dev.yudin.entities.Cat;
 import dev.yudin.enums.CatColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@SpringJUnitConfig(classes = TestAppConfig.class)
 class StatsCalculatorTest {
-	private final StatsCalculator calculator = new StatsCalculator();
-	private final List<Cat> cats = new ArrayList<>();
+	@Autowired
+	private StatsCalculator calculator;
+	private List<Cat> cats;
 
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
+		cats = new ArrayList<>();
+
 		cats.add(new Cat("Amur", CatColor.BLACK_AND_WHITE, 20, 11));
 		cats.add(new Cat("Asya", CatColor.BLACK, 10, 10));
 		cats.add(new Cat("Cesar", CatColor.BLACK_AND_WHITE, 18, 14));

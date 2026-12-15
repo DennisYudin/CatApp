@@ -1,16 +1,14 @@
 package dev.yudin.dao.impl;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-import dev.yudin.configs.AppConfigTest;
+import dev.yudin.configs.TestAppConfig;
 import dev.yudin.dao.CatStatsDAO;
 import dev.yudin.entities.CatStatsDTO;
 import dev.yudin.exceptions.DAOException;
-import org.hibernate.SessionFactory;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -20,17 +18,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.web.WebAppConfiguration;
 
 @ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = AppConfigTest.class)
+@ContextConfiguration(classes = TestAppConfig.class)
 @Sql(scripts = {
 		"file:src/test/resources/scripts/createTables.sql",
 		"file:src/test/resources/scripts/populateTables.sql"},
 		executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
 @Sql(scripts = "file:src/test/resources/scripts/cleanUpTables.sql",
 		executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
-@WebAppConfiguration
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class CatStatsDAOImplTest {
 	@Autowired

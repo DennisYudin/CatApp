@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.PropertySource;
-import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.core.env.Environment;
 import org.springframework.orm.hibernate5.HibernateTransactionManager;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
@@ -20,11 +20,10 @@ import java.util.Properties;
 import javax.sql.DataSource;
 
 @Configuration
-@EnableWebMvc
 @EnableTransactionManagement
-@ComponentScan(basePackages = "dev.yudin")
+@ComponentScan(basePackages = {"dev.yudin.dao", "dev.yudin.stats_calculator"})
 @PropertySource("classpath:test-application.properties")
-public class AppConfigTest {
+public class TestAppConfig {
 	public static final String JDBC_DRIVER = "hibernate.connection.driver_class.test";
 	public static final String JDBC_URL = "hibernate.connection.url.test";
 	public static final String DATA_SOURCE_MIN_POOL_SIZE = "dataSource.minPoolSize.test";
@@ -33,13 +32,9 @@ public class AppConfigTest {
 	public static final String PACKAGE_NAME = "dev.yudin";
 	public static final String HIBERNATE_DIALECT = "hibernate.dialect.test";
 	public static final String HIBERNATE_SHOW_SQL = "hibernate.show_sql.test";
+
 	@Autowired
 	private Environment propHolder;
-
-	@Bean
-	public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
-		return new PropertySourcesPlaceholderConfigurer();
-	}
 
 	@Bean
 	public DataSource dataSource() {
@@ -82,7 +77,6 @@ public class AppConfigTest {
 	}
 
 	@Bean
-	@Autowired
 	public HibernateTransactionManager transactionManager() {
 		return new HibernateTransactionManager(Objects.requireNonNull(sessionFactory().getObject()));
 	}

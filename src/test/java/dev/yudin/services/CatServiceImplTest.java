@@ -1,5 +1,12 @@
 package dev.yudin.services;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertIterableEquals;
+import static org.mockito.Mockito.isA;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 import dev.yudin.dao.CatColorInfoDAO;
 import dev.yudin.dao.CatDAO;
 import dev.yudin.dao.CatStatsDAO;
@@ -9,12 +16,12 @@ import dev.yudin.entities.ColorCountDTO;
 import dev.yudin.enums.CatColor;
 import dev.yudin.services.impl.CatServiceImpl;
 import dev.yudin.stats_calculator.Calculator;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
@@ -22,12 +29,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertIterableEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.*;
-
+@ExtendWith(MockitoExtension.class)
 class CatServiceImplTest {
 	@InjectMocks
 	private CatServiceImpl catService;
@@ -40,11 +42,6 @@ class CatServiceImplTest {
 	private CatStatsDAO catStatsDAO;
 	@Mock
 	private CatColorInfoDAO catColorInfoDAO;
-
-	@BeforeEach
-	void setUp() {
-		MockitoAnnotations.initMocks(this);
-	}
 
 	@Test
 	void showStats_ShouldGetAllCatsAndCalculateStatsAndSaveAndReturnResult_WhenCallMethod() {

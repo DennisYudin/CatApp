@@ -48,7 +48,7 @@ public class StatsCalculator implements Calculator {
 	@Override
 	public int[] calculateMode(List<Integer> numbers) {
 		Map<Integer, Long> frequencies = numbers.stream()
-				.collect(Collectors.groupingBy(Integer::intValue, Collectors.counting()));
+				.collect(Collectors.groupingBy(num -> num, Collectors.counting()));
 
 		long mostFrequentNumber = frequencies.values().stream()
 				.mapToLong(Long::longValue)

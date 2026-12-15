@@ -21,15 +21,16 @@ public class CatDAOImpl implements CatDAO {
 	private static final String DEFAULT_SORT_BY_NAME = "name";
 	private static final String SQL_SELECT_ALL_CATS_ORDER_BY_NAME = "FROM Cat ORDER BY name";
 	private static final String SQL_SELECT_ALL_CATS_ORDER_BY = "FROM Cat ORDER BY";
-	public static final String ERROR_MESSAGE_SAVE_METHOD = "Error during save";
-	public static final String ERROR_MESSAGE_GET_BY_METHOD = "Error during getBy";
-	public static final String ERROR_MESSAGE_COUNT_ALL_ROWS_METHOD = "Error during countAllRows";
-	public static final String SQL_COUNT_ALL_ROWS = "SELECT COUNT(e) FROM Cat e";
-	public static final String ERROR_MESSAGE_FIND_ALL_METHOD = "Error during findAll";
-	public static final String ERROR_MESSAGE_UPDATE_METHOD = "Error during update";
-	public static final String ERROR_MESSAGE_DELETE_METHOD = "Error during delete";
-	public static final String SQL_DELETE_CAT = "DELETE FROM Cat WHERE name=:catName";
-	public static final String ERROR_MESSAGE_IS_EXIST_METHOD = "Error during isExist";
+	private static final String SQL_COUNT_ALL_ROWS = "SELECT COUNT(e) FROM Cat e";
+	private static final String SQL_DELETE_CAT = "DELETE FROM Cat WHERE name=:catName";
+
+	private static final String ERROR_MESSAGE_SAVE_METHOD = "Error during save";
+	private static final String ERROR_MESSAGE_GET_BY_METHOD = "Error during getBy";
+	private static final String ERROR_MESSAGE_COUNT_ALL_ROWS_METHOD = "Error during countAllRows";
+	private static final String ERROR_MESSAGE_FIND_ALL_METHOD = "Error during findAll";
+	private static final String ERROR_MESSAGE_UPDATE_METHOD = "Error during update";
+	private static final String ERROR_MESSAGE_DELETE_METHOD = "Error during delete";
+	private static final String ERROR_MESSAGE_IS_EXIST_METHOD = "Error during isExist";
 
 	private SessionFactory factory;
 

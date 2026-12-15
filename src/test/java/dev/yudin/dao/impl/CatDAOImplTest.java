@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-import dev.yudin.configs.AppConfigTest;
+import dev.yudin.configs.TestAppConfig;
 import dev.yudin.dao.CatDAO;
 import dev.yudin.entities.Cat;
 import dev.yudin.enums.CatColor;
@@ -24,11 +24,9 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.orm.hibernate5.HibernateOptimisticLockingFailureException;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.web.WebAppConfiguration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +38,7 @@ import java.util.List;
 @Sql(scripts = "file:src/test/resources/scripts/cleanUpTables.sql",
 		executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 @ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = AppConfigTest.class)
-@WebAppConfiguration
+@ContextConfiguration(classes = TestAppConfig.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class CatDAOImplTest {
 	@Autowired
